@@ -616,41 +616,12 @@
       // Sort predictions by predicted rank
 
       const sortedPredictions = sortPredictions(predictions);
-
-      // Match actual results to predicted driver order
-
-      const actualByDriver = new Map(
-        results.map(driver => [
-          getDriverKey(driver),
-          driver
-        ])
-      );
-
-      const orderedResults = [];
-
-      sortedPredictions.forEach(driver => {
-
-        const actualResult = actualByDriver.get(
-          getDriverKey(driver)
-        );
-
-        if (actualResult) {
-          orderedResults.push(actualResult);
-          actualByDriver.delete(getDriverKey(driver));
-        } else {
-          orderedResults.push(null);
-        }
-      });
-
-      // Append any drivers not found in the predictions
-
-      const remainingResults = [...actualByDriver.values()]
-        .sort((a, b) =>
+      
+      // Sort actual results by actual finishing position
+      const orderedResults = [...results].sort((a, b) =>
           Number(a.positionOrder ?? 999) -
           Number(b.positionOrder ?? 999)
-        );
-
-      orderedResults.push(...remainingResults);
+      );
 
       // Build predictions table
 
