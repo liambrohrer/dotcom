@@ -252,13 +252,13 @@
           : "Unavailable");
         addDetail(card, "Forecast as of", stock.forecast_as_of_date);
         addDetail(card, "Model", stock.forecast_method);
-        addDetail(card, "Training sessions", stock.forecast_training_sessions);
+        //addDetail(card, "Training sessions", stock.forecast_training_sessions);
       } else {
         addDetail(card, "Forecast", stock.forecast_status === "insufficient_price_history"
           ? "Not enough price history yet"
           : "Unavailable; the model has not produced a forecast yet");
       }
-
+/*
       card.appendChild(textElement("h3", "News sentiment"));
       addDetail(card, "Sentiment score", isNumber(stock.news_sentiment)
         ? Number(stock.news_sentiment).toFixed(3)
@@ -268,6 +268,7 @@
       if (stock.forecast_status === "sentiment_unavailable") {
         addDetail(card, "Note", "This is a price-only forecast because news coverage was insufficient.");
       }
+*/
       return card;
     }
 
