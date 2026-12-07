@@ -37,7 +37,7 @@
   
       .main-container {
         background: var(--color-surface);
-        max-width: 840px;
+        max-width: 960px;
         margin: auto;
         padding: 48px 56px;
         border-radius: var(--radius);
@@ -172,13 +172,13 @@
 
       .stock-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+        gap: 22px;
         margin-top: 24px;
       }
       
       .stock-card {
-        padding: 20px;
+        padding: 22px;
         border: 1px solid var(--color-border);
         border-radius: var(--radius);
         background: var(--color-surface);
@@ -187,10 +187,45 @@
       
       .stock-card h2 {
         margin-top: 0;
+        margin-bottom: 16px;
+        font-size: 1.1em;
       }
       
-      .stock-card p {
-        margin: 8px 0;
+      .stock-card h3 {
+        margin: 22px 0 8px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--color-border);
+        color: var(--color-accent);
+        font-size: 0.86em;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .stock-detail {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 14px;
+        margin: 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eef1f4;
+      }
+
+      .stock-detail-label {
+        color: var(--color-muted);
+        font-size: 0.9em;
+      }
+
+      .stock-detail-value {
+        color: var(--color-ink);
+        font-weight: 600;
+        text-align: right;
+        overflow-wrap: anywhere;
+      }
+
+      .stock-detail--primary .stock-detail-value {
+        color: var(--color-accent);
+        font-size: 1.08em;
       }
   </style>
 </head>
@@ -226,14 +261,23 @@
       return isNumber(value) ? `${Number(value).toFixed(2)}%` : "Unavailable";
     }
 
-    function addDetail(card, label, value) {
-      card.appendChild(textElement("p", `${label}: ${value ?? "Unavailable"}`));
+    function addDetail(card, label, value, primary = false) {
+      const row = document.createElement("p");
+      row.className = primary ? "stock-detail stock-detail--primary" : "stock-detail";
+      row.appendChild(textElement("span", label, "stock-detail-label"));
+      row.appendChild(textElement("strong", value ?? "Unavailable", "stock-detail-value"));
+      card.appendChild(row);
+    }
+
+    function addSectionHeading(card, label) {
+      card.appendChild(textElement("h3", label));
     }
 
     function makeStockCard(stock) {
       const card = document.createElement("section");
       card.className = "stock-card";
       card.appendChild(textElement("h2", `${stock.Stock ?? stock.Symbol} (${stock.Symbol ?? ""})`));
+      addSectionHeading(card, "Recent trading data");
       addDetail(card, "Date", stock.Date);
       addDetail(card, "Open", price(stock.open));
       addDetail(card, "Close", price(stock.close));
@@ -241,11 +285,11 @@
       addDetail(card, "Low", price(stock.low));
       addDetail(card, "Volume", isNumber(stock.volume) ? number.format(Number(stock.volume)) : "Unavailable");
 
-      card.appendChild(textElement("h3", "Next-session forecast"));
+      addSectionHeading(card, "Next-session forecast");
       const hasForecast = isNumber(stock.forecast_close);
       if (hasForecast) {
-        addDetail(card, "Forecast close", price(stock.forecast_close));
-        addDetail(card, "Forecast return", percent(stock.forecast_return_pct));
+        addDetail(card, "Forecast close", price(stock.forecast_close), true);
+        addDetail(card, "Forecast return", percent(stock.forecast_return_pct), true);
         const interval = stock.forecast_close_95_ci;
         addDetail(card, "95% model interval", Array.isArray(interval) && interval.length === 2
           ? `${price(interval[0])} to ${price(interval[1])}`
@@ -266,7 +310,7 @@
           : "Unavailable; the model has not produced a forecast yet");
       }
 
-      card.appendChild(textElement("h3", "News sentiment"));
+      addSectionHeading(card, "News sentiment");
       addDetail(card, "Sentiment score", isNumber(stock.news_sentiment)
         ? Number(stock.news_sentiment).toFixed(3)
         : "Unavailable");
