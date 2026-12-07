@@ -252,23 +252,26 @@
           : "Unavailable");
         addDetail(card, "Forecast as of", stock.forecast_as_of_date);
         addDetail(card, "Model", stock.forecast_method);
-        //addDetail(card, "Training sessions", stock.forecast_training_sessions);
+        addDetail(card, "Training sessions", stock.forecast_training_sessions);
+        if (stock.forecast_status === "ok") {
+          addDetail(card, "Sentiment input used", isNumber(stock.forecast_sentiment_score)
+            ? Number(stock.forecast_sentiment_score).toFixed(3)
+            : "Unavailable");
+        } else if (stock.forecast_status === "sentiment_unavailable") {
+          addDetail(card, "Forecast note", "Price-only ARIMA fallback; there was not enough news history to use sentiment.");
+        }
       } else {
         addDetail(card, "Forecast", stock.forecast_status === "insufficient_price_history"
           ? "Not enough price history yet"
           : "Unavailable; the model has not produced a forecast yet");
       }
-/*
+
       card.appendChild(textElement("h3", "News sentiment"));
       addDetail(card, "Sentiment score", isNumber(stock.news_sentiment)
         ? Number(stock.news_sentiment).toFixed(3)
         : "Unavailable");
       addDetail(card, "Signal", stock.news_signal ?? "Unavailable");
       addDetail(card, "Articles", stock.news_article_count ?? "Unavailable");
-      if (stock.forecast_status === "sentiment_unavailable") {
-        addDetail(card, "Note", "This is a price-only forecast because news coverage was insufficient.");
-      }
-*/
       return card;
     }
 
