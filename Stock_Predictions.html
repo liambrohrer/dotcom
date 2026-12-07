@@ -227,6 +227,93 @@
         color: var(--color-accent);
         font-size: 1.08em;
       }
+
+      .performance-panel {
+        margin-top: 44px;
+        padding-top: 28px;
+        border-top: 1px solid var(--color-border);
+      }
+
+      .performance-panel > h2 {
+        margin-top: 0;
+      }
+
+      .performance-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+        margin: 20px 0 28px;
+      }
+
+      .performance-card {
+        padding: 18px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .performance-card h3 {
+        margin: 0 0 10px;
+        color: var(--color-accent);
+      }
+
+      .performance-metric {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 5px 0;
+        color: var(--color-muted);
+        font-size: 0.92em;
+      }
+
+      .performance-metric strong {
+        color: var(--color-ink);
+        text-align: right;
+      }
+
+      .error-chart {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      .error-chart svg {
+        display: block;
+        width: 100%;
+        min-width: 560px;
+        height: auto;
+        box-shadow: none;
+      }
+
+      .chart-gridline {
+        stroke: var(--color-border);
+        stroke-width: 1;
+      }
+
+      .chart-axis-label {
+        fill: var(--color-muted);
+        font: 12px "Inter", "Helvetica Neue", Arial, sans-serif;
+      }
+
+      .chart-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 8px;
+        color: var(--color-muted);
+        font-size: 0.9em;
+      }
+
+      .chart-legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .chart-legend-swatch {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
   </style>
 </head>
 <body>
@@ -234,13 +321,22 @@
     <h1>Latest Stock Prices and Daily Forecasts</h1>
     <p>Most recent available daily prices, news sentiment, and next-session model forecasts.</p>
     <div id="stock-results" aria-live="polite">Loading stock data…</div>
+
+    <section class="performance-panel" aria-labelledby="performance-title">
+      <h2 id="performance-title">Forecast accuracy over time</h2>
+      <p>Each forecast is scored after the next trading session closes. Unresolved forecasts are excluded.</p>
+      <div id="performance-results" aria-live="polite">Loading forecast history…</div>
+    </section>
   </main>
 
   <script>
     const dataUrl = "https://raw.githubusercontent.com/liambrohrer/stock_app/main/latest_stock_data.json";
+    const forecastHistoryUrl = "https://raw.githubusercontent.com/liambrohrer/stock_app/main/forecast_history.json";
     const container = document.getElementById("stock-results");
+    const performanceContainer = document.getElementById("performance-results");
     const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
     const number = new Intl.NumberFormat("en-US");
+    const chartColors = { AAPL: "#1a5f7a", MSFT: "#57a6c9", NVDA: "#52616f" };
 
     function textElement(tag, text, className) {
       const element = document.createElement(tag);
@@ -271,6 +367,177 @@
 
     function addSectionHeading(card, label) {
       card.appendChild(textElement("h3", label));
+    }
+
+    function mean(values) {
+      return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+    }
+
+    function asBoolean(value) {
+      return value === true || String(value).toLowerCase() === "true";
+    }
+
+    function addMetric(card, label, value) {
+      const row = document.createElement("p");
+      row.className = "performance-metric";
+      row.appendChild(textElement("span", label));
+      row.appendChild(textElement("strong", value));
+      card.appendChild(row);
+    }
+
+    function makePerformanceCard(symbol, rows) {
+      const card = document.createElement("section");
+      card.className = "performance-card";
+      card.appendChild(textElement("h3", symbol));
+
+      const errors = rows.map(row => Number(row.error_close)).filter(Number.isFinite);
+      const absoluteErrors = rows.map(row => Number(row.absolute_error)).filter(Number.isFinite);
+      const percentageErrors = rows.map(row => Number(row.absolute_percentage_error)).filter(Number.isFinite);
+      const directions = rows.filter(row => row.direction_correct !== null && row.direction_correct !== undefined);
+      const intervals = rows.filter(row => row.interval_hit !== null && row.interval_hit !== undefined);
+      const rmse = errors.length
+        ? Math.sqrt(mean(errors.map(error => error * error)))
+        : null;
+      const directionAccuracy = directions.length
+        ? directions.filter(row => asBoolean(row.direction_correct)).length / directions.length * 100
+        : null;
+      const intervalCoverage = intervals.length
+        ? intervals.filter(row => asBoolean(row.interval_hit)).length / intervals.length * 100
+        : null;
+      const rollingMape = mean(percentageErrors.slice(-20));
+
+      addMetric(card, "Resolved forecasts", number.format(rows.length));
+      addMetric(card, "MAE", absoluteErrors.length ? money.format(mean(absoluteErrors)) : "—");
+      addMetric(card, "RMSE", rmse === null ? "—" : money.format(rmse));
+      addMetric(card, "MAPE", percentageErrors.length ? `${mean(percentageErrors).toFixed(2)}%` : "—");
+      addMetric(card, "Latest 20 MAPE", rollingMape === null ? "—" : `${rollingMape.toFixed(2)}%`);
+      addMetric(card, "Direction accuracy", directionAccuracy === null ? "—" : `${directionAccuracy.toFixed(1)}%`);
+      addMetric(card, "95% interval coverage", intervalCoverage === null ? "—" : `${intervalCoverage.toFixed(1)}%`);
+      return card;
+    }
+
+    function createSvgElement(tag, attributes = {}) {
+      const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+      return element;
+    }
+
+    function makeErrorChart(rows) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "error-chart";
+      const width = 760;
+      const height = 300;
+      const margin = { top: 18, right: 18, bottom: 42, left: 62 };
+      const plotWidth = width - margin.left - margin.right;
+      const plotHeight = height - margin.top - margin.bottom;
+      const dates = rows.map(row => Date.parse(row.target_date)).filter(Number.isFinite);
+      const minDate = Math.min(...dates);
+      const maxDate = Math.max(...dates);
+      const maxError = Math.max(...rows.map(row => Number(row.absolute_percentage_error)).filter(Number.isFinite), 1);
+      const yMax = Math.max(1, Math.ceil(maxError / 2) * 2);
+      const svg = createSvgElement("svg", {
+        viewBox: `0 0 ${width} ${height}`,
+        role: "img",
+        "aria-label": "Daily absolute percentage error for AAPL, MSFT, and NVDA forecasts over time",
+      });
+
+      for (let step = 0; step <= 4; step++) {
+        const value = yMax * step / 4;
+        const y = margin.top + plotHeight - value / yMax * plotHeight;
+        svg.appendChild(createSvgElement("line", {
+          x1: margin.left, y1: y, x2: width - margin.right, y2: y, class: "chart-gridline",
+        }));
+        const label = createSvgElement("text", {
+          x: margin.left - 10, y: y + 4, "text-anchor": "end", class: "chart-axis-label",
+        });
+        label.textContent = `${value.toFixed(1)}%`;
+        svg.appendChild(label);
+      }
+
+      const firstDateLabel = createSvgElement("text", {
+        x: margin.left, y: height - 10, "text-anchor": "start", class: "chart-axis-label",
+      });
+      firstDateLabel.textContent = new Date(minDate).toISOString().slice(0, 10);
+      svg.appendChild(firstDateLabel);
+      const lastDateLabel = createSvgElement("text", {
+        x: width - margin.right, y: height - 10, "text-anchor": "end", class: "chart-axis-label",
+      });
+      lastDateLabel.textContent = new Date(maxDate).toISOString().slice(0, 10);
+      svg.appendChild(lastDateLabel);
+
+      const legend = document.createElement("div");
+      legend.className = "chart-legend";
+      for (const symbol of ["AAPL", "MSFT", "NVDA"]) {
+        const series = rows.filter(row => row.ticker === symbol)
+          .sort((a, b) => a.target_date.localeCompare(b.target_date));
+        if (!series.length) continue;
+        const points = series.map(row => {
+          const xDate = Date.parse(row.target_date);
+          const x = margin.left + (maxDate === minDate ? 0.5 : (xDate - minDate) / (maxDate - minDate)) * plotWidth;
+          const error = Number(row.absolute_percentage_error);
+          const y = margin.top + plotHeight - error / yMax * plotHeight;
+          return { x, y, row, error };
+        });
+        const path = points.map((point, index) => `${index ? "L" : "M"}${point.x},${point.y}`).join(" ");
+        svg.appendChild(createSvgElement("path", {
+          d: path,
+          fill: "none",
+          stroke: chartColors[symbol],
+          "stroke-width": 2.5,
+          "stroke-linejoin": "round",
+          "stroke-linecap": "round",
+        }));
+        for (const point of points) {
+          const circle = createSvgElement("circle", {
+            cx: point.x, cy: point.y, r: 3.5, fill: chartColors[symbol],
+          });
+          const tooltip = createSvgElement("title");
+          tooltip.textContent = `${symbol} ${point.row.target_date}: ${point.error.toFixed(2)}% absolute error`;
+          circle.appendChild(tooltip);
+          svg.appendChild(circle);
+        }
+
+        const legendItem = document.createElement("span");
+        legendItem.className = "chart-legend-item";
+        const swatch = document.createElement("span");
+        swatch.className = "chart-legend-swatch";
+        swatch.style.backgroundColor = chartColors[symbol];
+        legendItem.append(swatch, document.createTextNode(symbol));
+        legend.appendChild(legendItem);
+      }
+      wrapper.append(svg, legend);
+      return wrapper;
+    }
+
+    function renderForecastPerformance(records) {
+      const resolved = records.filter(row => row.target_date && isNumber(row.actual_close)
+        && isNumber(row.error_close) && isNumber(row.absolute_percentage_error))
+        .sort((a, b) => a.target_date.localeCompare(b.target_date));
+      if (!resolved.length) {
+        performanceContainer.textContent = "No resolved forecasts yet. Error figures will appear after a forecast has a following-session closing price.";
+        return;
+      }
+
+      performanceContainer.replaceChildren();
+      const summary = document.createElement("div");
+      summary.className = "performance-grid";
+      for (const symbol of ["AAPL", "MSFT", "NVDA"]) {
+        const stockRows = resolved.filter(row => row.ticker === symbol);
+        if (stockRows.length) summary.appendChild(makePerformanceCard(symbol, stockRows));
+      }
+      performanceContainer.appendChild(summary);
+      performanceContainer.appendChild(makeErrorChart(resolved.slice(-180)));
+    }
+
+    async function showForecastPerformance() {
+      try {
+        const response = await fetch(`${forecastHistoryUrl}?t=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        renderForecastPerformance(await response.json());
+      } catch (error) {
+        performanceContainer.textContent = "Forecast error history will appear after the tracking workflow publishes its first history file.";
+        console.error("Forecast history request failed:", error);
+      }
     }
 
     function makeStockCard(stock) {
@@ -337,6 +604,7 @@
     }
 
     showStockData();
+    showForecastPerformance();
   </script>
 </body>
 </html>
