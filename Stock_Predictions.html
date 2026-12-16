@@ -427,7 +427,7 @@
       wrapper.className = "error-chart";
       const width = 760;
       const height = 300;
-      const margin = { top: 18, right: 18, bottom: 42, left: 62 };
+      const margin = { top: 32, right: 18, bottom: 42, left: 62 };
       const plotWidth = width - margin.left - margin.right;
       const plotHeight = height - margin.top - margin.bottom;
       const dates = rows.map(row => Date.parse(row.target_date)).filter(Number.isFinite);
@@ -448,7 +448,6 @@
       });
       title.textContent = "Forecast Error Over Time";
       svg.appendChild(title);
-      const margin = { top: 32, right: 18, bottom: 42, left: 62 };
 
       for (let step = 0; step <= 4; step++) {
         const value = yMax * step / 4;
