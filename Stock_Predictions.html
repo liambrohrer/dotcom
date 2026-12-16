@@ -440,6 +440,15 @@
         role: "img",
         "aria-label": "Daily absolute percentage error for AAPL, MSFT, and NVDA forecasts over time",
       });
+      const title = createSvgElement("text", {
+        x: width / 2,
+        y: 14,
+        "text-anchor": "middle",
+        class: "chart-title",
+      });
+      title.textContent = "Forecast Error Over Time";
+      svg.appendChild(title);
+      const margin = { top: 32, right: 18, bottom: 42, left: 62 };
 
       for (let step = 0; step <= 4; step++) {
         const value = yMax * step / 4;
