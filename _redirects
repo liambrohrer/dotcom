@@ -1,14 +1,64 @@
-_redirects
-
-# Redirects for inbound queries
+# Portfolio and legacy redirects
+# Keep the root route on the canonical HTTPS domain.
 /                  https://liamblackrohrer.com/projects.html    301!
+/projects          /projects.html                               301
 
-/videos            https://youtu.be/jReX7qKU2yc?si=B1zMmHe07kLqqjWr  301!
+# Scientific computing
+/projectile-motion /SciComp_Ballistic.html                      301
+/harmonic-motion   /SciComp_HarmonicMotion.html                 301
+/brownian-motion   /Brownian_Motion.html                        301
 
+# Machine learning
+/f1-race-predictions /F1_Results_Page.html                      301
+/document-classification /ML_Types.html                         301
+/decision-tree-classifier /COMPSCI361_Assignment1.html         301
 
-/stats220          https://liambrohrer.github.io/stats220/visual_data_story.html 301!
-/STATS330_Assignment1          https://liambrohrer.com/STATS330_Assignment1.html 301!
-/STATS330_Assignment2          https://liambrohrer.com/STATS330_Assignment2.html 301!
+# Forecasting and statistical modeling
+/stock-forecasts /Stock_Predictions.html                        301
+/ets-arima-forecasting /A4_LiamRohrer-973023817-.html          301
+/stl-time-series-regression /A3_LiamRohrer-973023817-.html      301
+/revenue-forecasting /Liam_Rohrer_ODP_Screening.html            301
+/metric-multidimensional-scaling /STATS302_Assignment3.html     301
+/principal-component-discriminant-analysis /STATS302_Assignment1.html 301
+/canonical-correlation-manova /STATS302_Assignment2.html       301
+/count-data-glms /STATS330_Assignment1.html                    301
+/logistic-regression-glms-gams /STATS330_Assignment2.html      301
+/advanced-logistic-models /STATS330_Assignment3.html           301
+/lobster-survival-model /STATS330_Assignment4.html             301
 
+# Proofs, optimization, and hardware
+/boolean-logic-proofs /COMPSCI225_Assignment1.pdf               301
+/proofs-by-cases-and-induction /COMPSCI225_Assignment2.pdf     301
+/sets-relations-graphs-proofs /COMPSCI225_Assignment3.pdf      301
+/set-theory-proofs /COMPSCI225_Assignment4.pdf                  301
+/linear-programming /STATS255_Assignment1.pdf                   301
+/decision-problems /STATS255_Assignment2.pdf                    301
+/project-inventory-management /STATS255_Assignment3.pdf        301
+/inventory-and-queueing-simulation /STATS255_Assignment4.pdf   301
+/flip-flop-logic-design /Physics140Lab3.pdf                     301
+/binary-counters-shift-registers /Lab4_PHYSICS.pdf              301
+/arduino-bike-tracker /Arduino_Project_Page.html                301
+/resume /Resume_Full_Length.pdf                                 301
 
+# Legacy filename-based URLs
+/COMPSCI225_Assignment1 /COMPSCI225_Assignment1.pdf 301
+/COMPSCI225_Assignment2 /COMPSCI225_Assignment2.pdf 301
+/COMPSCI225_Assignment3 /COMPSCI225_Assignment3.pdf 301
+/COMPSCI225_Assignment4 /COMPSCI225_Assignment4.pdf 301
+/STATS255_Assignment1 /STATS255_Assignment1.pdf 301
+/STATS255_Assignment2 /STATS255_Assignment2.pdf 301
+/STATS255_Assignment3 /STATS255_Assignment3.pdf 301
+/STATS255_Assignment4 /STATS255_Assignment4.pdf 301
+/Physics140Lab3 /Physics140Lab3.pdf 301
+/Lab4_PHYSICS /Lab4_PHYSICS.pdf 301
+/STATS330_Assignment1 /STATS330_Assignment1.html 301
+/STATS330_Assignment2 /STATS330_Assignment2.html 301
+/STATS330_Assignment3 /STATS330_Assignment3.html 301
+/STATS330_Assignment4 /STATS330_Assignment4.html 301
 
+# Existing external destinations
+/videos https://youtu.be/jReX7qKU2yc?si=B1zMmHe07kLqqjWr 301
+/stats220 https://liambrohrer.github.io/stats220/visual_data_story.html 301
+/applied-algorithms https://github.com/liambrohrer/Applied_Algorithms 301
+/fundamental-algorithms https://github.com/liambrohrer/Fundamental_Algorithms_and_Data_Structures 301
+/dynamic-report https://liambrohrer.github.io/dynamic_reporting/visual_data_story.html 301
