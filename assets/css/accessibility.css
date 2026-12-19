@@ -1,0 +1,45 @@
+/* Shared keyboard navigation and motion preferences for site pages. */
+:where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 3px solid #1a5f7a;
+  outline-offset: 3px;
+}
+
+a:link,
+a:visited {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+a:hover {
+  color: #15516a !important;
+  border-bottom-color: currentColor !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1000;
+  top: 0.75rem;
+  left: 0.75rem;
+  transform: translateY(-200%);
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.35rem;
+  background: #fff;
+  color: #1a5f7a;
+  font-weight: 700;
+  box-shadow: 0 2px 12px rgba(31, 41, 51, 0.2);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}

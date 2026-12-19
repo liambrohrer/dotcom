@@ -1,7 +1,7 @@
 _redirects
 
 # Redirects for inbound queries
-/                  http://liamblackrohrer.com/projects.html    301!
+/                  https://liamblackrohrer.com/projects.html    301!
 
 /videos            https://youtu.be/jReX7qKU2yc?si=B1zMmHe07kLqqjWr  301!
 

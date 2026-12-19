@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Liam Black Rohrer</title>
+    <title>Liam Black Rohrer | Projects</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Projects in machine learning, time series forecasting, multivariate analysis, statistical modelling, and more">
 
@@ -17,185 +17,22 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
 
-    <style>
-      :root {
-        --color-ink: #1f2933;
-        --color-muted: #52616f;
-        --color-accent: #1a5f7a;
-        --color-accent-light: #57a6c9;
-        --color-bg: #abd0f5;
-        --color-surface: #ffffff;
-        --color-border: #e1e6eb;
-        --radius: 12px;
-        --shadow-soft: 0 6px 20px rgba(31, 41, 51, 0.08);
-        --shadow-lift: 0 10px 30px rgba(31, 41, 51, 0.12);
-      }
-
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      body {
-        font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
-        font-size: 16px;
-        line-height: 1.7;
-        color: var(--color-ink);
-        background: linear-gradient(180deg, #f5f8fb 0%, var(--color-accent) 100%);
-        padding: 56px 20px;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      .main-container {
-        background: var(--color-surface);
-        max-width: 840px;
-        margin: auto;
-        padding: 48px 56px;
-        border-radius: var(--radius);
-        box-shadow: var(--shadow-soft);
-        border: 1px solid var(--color-border);
-      }
-
-      h1, h2, h3, h4 {
-        font-weight: 700;
-        color: var(--color-ink);
-        letter-spacing: -0.01em;
-        margin-top: 1.6em;
-        margin-bottom: 0.5em;
-      }
-
-      h1 {
-        font-size: 2.25em;
-        color: var(--color-accent);
-        margin-top: 0;
-        padding-bottom: 0.4em;
-        border-bottom: 2px solid var(--color-accent-light);
-      }
-
-      h2 {
-        font-size: 1.2em;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--color-accent);
-        padding-bottom: 0.2em;
-        border-bottom: 1px solid var(--color-border);
-      }
-
-      h3 {
-        font-size: 1.15em;
-        color: var(--color-ink);
-      }
-
-      p {
-        color: var(--color-muted);
-        margin-bottom: 0.8em;
-      }
-
-      ul, ol {
-        color: var(--color-muted);
-        margin: 0.5em 0 1em 1.4em;
-      }
-
-      li {
-        margin-bottom: 0.3em;
-      }
-
-      a:link, a:visited {
-        color: var(--color-accent);
-        text-decoration: none;
-        border-bottom: 1px solid transparent;
-        transition: color 0.15s ease, border-color 0.15s ease;
-      }
-
-      a:hover {
-        color: var(--color-accent-light);
-        border-bottom-color: var(--color-accent-light);
-      }
-
-      pre {
-        background: #f4f8fa;
-        border-left: 4px solid var(--color-accent);
-        border-radius: 0 6px 6px 0;
-        padding: 14px 16px;
-        overflow-x: auto;
-        margin: 1em 0;
-      }
-
-      code {
-        font-family: "Fira Code", "Courier New", monospace;
-        font-size: 0.9em;
-        background: #eef4f6;
-        color: var(--color-accent);
-        padding: 2px 6px;
-        border-radius: 4px;
-      }
-
-      table {
-        border-collapse: collapse;
-        margin: 1.2em 0;
-        width: 100%;
-        border-radius: 8px;
-        overflow: hidden;
-        box-shadow: var(--shadow-soft);
-      }
-
-      th, td {
-        border: 1px solid var(--color-border);
-        padding: 10px 14px;
-      }
-
-      th {
-        background-color: var(--color-accent);
-        color: white;
-        text-align: left;
-        font-weight: 600;
-      }
-
-      tr:nth-child(even) td {
-        background-color: #f7fafc;
-      }
-
-      img {
-        display: block;
-        margin: 1.2em auto;
-        max-width: 100%;
-        border-radius: var(--radius);
-        box-shadow: var(--shadow-lift);
-      }
-
-      hr {
-        border: none;
-        border-top: 1px solid var(--color-border);
-        margin: 2.2em 0;
-      }
-
-      @media (max-width: 600px) {
-        body {
-          padding: 24px 12px;
-        }
-
-        .main-container {
-          padding: 28px 24px;
-        }
-
-        h1 {
-          font-size: 1.75em;
-        }
-      }
-    </style>
+    
+  <link rel="stylesheet" href="./assets/css/projects.css">
+  <link rel="stylesheet" href="./assets/css/accessibility.css">
 </head>
 
 <body>
-<main class="main-container">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main class="main-container" id="main-content">
   <header>
     <h1>Liam Black Rohrer</h1>
-    <h2>Projects in machine learning, time series forecasting, statistical modelling, and more</h2>
+    <p class="site-summary">Projects in machine learning, time series forecasting, multivariate analysis, statistical modelling, and more</p>
   </header>
 
   <nav aria-label="Project categories">
     <section aria-labelledby="scientific-computing">
-      <h3 id="scientific-computing">Scientific Computing &amp; Simulation</h3>
+      <h2 id="scientific-computing">Scientific Computing &amp; Simulation</h2>
       <ul>
         <li><a href="./SciComp_Ballistic.html">Projectile Motion with Numerical Solvers</a></li>
         <li><a href="./SciComp_HarmonicMotion.html">Simulated Harmonic Motion</a></li>
@@ -204,16 +41,16 @@
     </section>
 
     <section aria-labelledby="machine-learning">
-      <h3 id="machine-learning">Machine Learning</h3>
+      <h2 id="machine-learning">Machine Learning</h2>
       <ul>
         <li><a href="./F1_Results_Page.html">Predicting Finishing Order of Upcoming F1 Races</a></li>
-        <li><a href="./ML_Types.html">Model Analysis and Comparison of Naive Bayes, kNN, SVM, and ANN for Document CLassification</a></li>
+        <li><a href="./ML_Types.html">Model Analysis and Comparison of Naive Bayes, kNN, SVM, and ANN for Document Classification</a></li>
         <li><a href="./COMPSCI361_Assignment1.html">Building and Assessing a Decision Tree Based ML Classifier</a></li>
       </ul>
     </section>
 
     <section aria-labelledby="time-series">
-      <h3 id="time-series">Time Series Modeling and Forecasting</h3>
+      <h2 id="time-series">Time Series Modeling and Forecasting</h2>
       <ul>
         <li><a href="./Stock_Predictions.html">Stock Prices, News Sentiment, and Forecasts</a></li>
         <li><a href="./A4_LiamRohrer-973023817-.html">Forecasting with ETS and ARIMA</a></li>
@@ -223,16 +60,16 @@
     </section>
 
     <section aria-labelledby="multivariate">
-      <h3 id="multivariate">Applied Multivariate Analysis</h3>
+      <h2 id="multivariate">Applied Multivariate Analysis</h2>
       <ul>
-        <li><a href="./STATS302_Assignment3.html">Metric Multidimentional Scaling</a></li>
-        <li><a href="./STATS302_Assignment1.html">Principal Component and Linear Descriminant Analysis</a></li>
-        <li><a href="./STATS302_Assignment2.html">Cannonical Correlation Analysis and MANOVA</a></li>
+        <li><a href="./STATS302_Assignment3.html">Metric Multidimensional Scaling</a></li>
+        <li><a href="./STATS302_Assignment1.html">Principal Component and Linear Discriminant Analysis</a></li>
+        <li><a href="./STATS302_Assignment2.html">Canonical Correlation Analysis and MANOVA</a></li>
       </ul>
     </section>
 
     <section aria-labelledby="statistical-modelling">
-      <h3 id="statistical-modelling">Statistical Modelling</h3>
+      <h2 id="statistical-modelling">Statistical Modelling</h2>
       <ul>
         <li><a href="./STATS330_Assignment1.html">GLMs with Count Data</a></li>
         <li><a href="./STATS330_Assignment2.html">Logistic Regression with GLMs and GAMs</a></li>
@@ -242,7 +79,7 @@
     </section>
 
     <section aria-labelledby="discrete-structures">
-      <h3 id="discrete-structures">Discrete Structures in Mathematics and Computer Science</h3>
+      <h2 id="discrete-structures">Discrete Structures in Mathematics and Computer Science</h2>
       <ul>
         <li><a href="https://github.com/liambrohrer/Applied_Algorithms">Applied Algorithms Github Repository</a></li>
         <li><a href="https://github.com/liambrohrer/Fundamental_Algorithms_and_Data_Structures">Fundamental Algorithms and Data Structures Github Repository</a></li>
@@ -254,7 +91,7 @@
     </section>
 
     <section aria-labelledby="optimisation">
-      <h3 id="optimisation">Optimisation and Data-driven Decision Making</h3>
+      <h2 id="optimisation">Optimisation and Data-driven Decision Making</h2>
       <ul>
         <li><a href="./STATS255_Assignment1.pdf">Linear Programming</a></li>
         <li><a href="./STATS255_Assignment2.pdf">Decision Problems</a></li>
@@ -264,7 +101,7 @@
     </section>
 
     <section aria-labelledby="hardware">
-      <h3 id="hardware">Computer Hardware Fundamentals</h3>
+      <h2 id="hardware">Computer Hardware Fundamentals</h2>
       <ul>
         <li><a href="./Physics140Lab3.pdf">Flip-Flops Used in Digital Logic Design</a></li>
         <li><a href="./Lab4_PHYSICS.pdf">Binary Counters and Shift Registers</a></li>
@@ -272,7 +109,7 @@
     </section>
 
     <section aria-labelledby="more-projects">
-      <h3 id="more-projects">More Fun Projects</h3>
+      <h2 id="more-projects">More Fun Projects</h2>
       <ul>
         <li><a href="./Arduino_Project_Page.html">Bicycle Speed and Distance Tracker with Arduino</a></li>
         <li><a href="https://liambrohrer.github.io/dynamic_reporting/visual_data_story.html">Dynamic Report Linked to Google Survey</a></li>
@@ -281,7 +118,7 @@
   </nav>
 
   <section aria-labelledby="other-work">
-    <h2 id="other-work"> Other Work I've Done</h2>
+    <h2 id="other-work">Other Work I've Done</h2>
     <ul>
       <li><a href="./Resume_Full_Length.pdf">Miscellaneous Work Experience</a></li>
     </ul>
